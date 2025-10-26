@@ -1,0 +1,22 @@
+services:
+  rust-server:
+    image: cm2network/steamcmd:latest
+    container_name: rust-server
+    restart: unless-stopped
+    environment:
+      - RUST_SERVER_NAME=My Arch Rust Server
+      - RUST_SERVER_IDENTITY=my_server_identity
+      - RUST_DESCRIPTION=A Rust server running in Docker on Arch Linux
+      - RUST_WORLD_SEED=12345
+      - RUST_WORLD_SIZE=3500
+      - RUST_MAX_PLAYERS=50
+      - RUST_RCON_PASSWORD=changeme
+    volumes:
+      - ./data:/home/steam/rust
+      - ./scripts/start.sh:/start.sh
+    ports:
+      - "28015:28015/tcp"
+      - "28015:28015/udp"
+      - "28016:28016/udp"
+      - "28017:28017/tcp"
+    entrypoint: ["/bin/bash", "/start.sh"]
